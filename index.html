@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1a10">
+  <title>Український Ерудит</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="offline" class="banner" hidden>Немає з'єднання. Відновлюємо…</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<main id="home" class="screen card">
+  <h1 class="logo"><span>Український</span> Ерудит</h1>
+  <label>Ваше ім'я
+    <input id="name" maxlength="20" autocomplete="nickname" placeholder="Наприклад, Оля">
+  </label>
+
+  <section id="create-box">
+    <fieldset><legend>Гравців</legend>
+      <label class="chip"><input type="radio" name="size" value="2" checked><span>Двоє</span></label>
+      <label class="chip"><input type="radio" name="size" value="4"><span>Четверо</span></label>
+    </fieldset>
+    <fieldset><legend>Таймер</legend>
+      <label class="chip"><input type="radio" name="timer" value="off" checked><span>Без таймера</span></label>
+      <label class="chip"><input type="radio" name="timer" value="turn"><span>На кожен хід</span></label>
+      <label class="chip"><input type="radio" name="timer" value="bank"><span>На всю партію</span></label>
+    </fieldset>
+    <label id="minutes-box" hidden><span id="minutes-label">Хвилин</span>
+      <input id="minutes" type="number" inputmode="numeric" min="1" max="180" value="3">
+    </label>
+    <button id="create" class="btn primary wide">Створити кімнату</button>
+  </section>
+
+  <section class="join">
+    <label>Код кімнати
+      <input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    </label>
+    <button id="join" class="btn wide">Приєднатися</button>
+  </section>
+  <button class="link about-open">Правила та ліцензія словника</button>
+</main>
+
+<main id="lobby" class="screen card" hidden>
+  <h2>Кімната <span id="lobby-code"></span></h2>
+  <p id="lobby-info"></p>
+  <input id="invite" readonly aria-label="Посилання-запрошення">
+  <button id="share" class="btn primary wide">Запросити друзів</button>
+  <ul id="lobby-players"></ul>
+  <button id="leave-lobby" class="btn wide">Вийти з кімнати</button>
+</main>
+
+<main id="game" class="screen" hidden>
+  <header>
+    <button id="menu" class="btn small">Меню</button>
+    <div id="turn-info"></div>
+    <div class="zoom">
+      <button id="zoom-out" class="btn small" aria-label="Зменшити поле">−</button>
+      <button id="zoom-in" class="btn small" aria-label="Збільшити поле">+</button>
+    </div>
+  </header>
+  <ol id="scores"></ol>
+  <div id="board-area"><div id="board-scroll"><div id="board"></div></div></div>
+  <div id="controls">
+    <div id="preview"></div>
+    <div id="rack"></div>
+    <div class="actions">
+      <button id="play" class="btn primary">Підтвердити хід</button>
+      <button id="recall" class="btn">Повернути</button>
+      <button id="shuffle" class="btn">Перемішати</button>
+      <button id="exchange" class="btn">Обміняти</button>
+      <button id="pass" class="btn">Пропустити</button>
+    </div>
+  </div>
+  <aside><h3>Ходи</h3><ul id="history"></ul></aside>
+</main>
+
+<dialog id="dialog"><h3 id="dialog-title"></h3><div id="dialog-body"></div><div id="dialog-actions" class="actions"></div></dialog>
+
+<template id="about">
+  <p>Складайте слова горизонтально зліва направо або вертикально згори донизу. Перше слово проходить через центр. Кожне нове слово має бути у словнику. Дозволені всі правописні словоформи; власні назви, абревіатури та слова з дефісом не дозволені.</p>
+  <p>Бонуси клітинок діють лише в хід, коли на них поклали фішку. За всі 7 фішок за один хід: +50. «Зірочка» заміняє будь-яку літеру або апостроф і дає 0 балів.</p>
+  <p>Обмін можливий, коли в мішечку є щонайменше 7 фішок. Партія завершується, коли мішечок порожній і хтось виклав усі фішки, або після 6 ходів поспіль без балів (учотирьох — після двох кіл). Тоді кожен втрачає бали за свої залишки; той, хто виклав усе, отримує суму чужих.</p>
+  <p>Щоб забрати фішку до підтвердження, торкніться її двічі.</p>
+  <hr>
+  <p>Словник: Рисін А., Старко В. Великий електронний словник української мови (ВЕСУМ). Версія <span class="dict-version"></span>. <a href="https://github.com/brown-uk/dict_uk" target="_blank" rel="noopener">github.com/brown-uk/dict_uk</a>, <a href="https://vesum.nlp.net.ua/" target="_blank" rel="noopener">vesum.nlp.net.ua</a>. Ліцензія <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>. Список слів відфільтровано та переформатовано для гри; похідний список поширюється на тих самих умовах. Гра некомерційна.</p>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+<script src="/script.js"></script>
+</body>
+</html>
